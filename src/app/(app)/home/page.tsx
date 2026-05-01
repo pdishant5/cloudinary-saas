@@ -8,7 +8,7 @@ import { Video } from "@/generated/prisma";
 function Home() {
     const [videos, setVideos] = useState<Video[]>([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const [fetchError, setFetchError] = useState<string | null>(null);
 
     const fetchVideos = useCallback(async () => {
         try {
@@ -18,9 +18,9 @@ function Home() {
             } else {
                 throw new Error("Unexpected error format!");
             }
-        } catch (error) {
-            console.log(error);
-            setError("Failed to fetch videos!");
+        } catch (err) {
+            console.log(err);
+            setFetchError("Failed to fetch videos!");
         } finally {
             setLoading(false);
         }
@@ -47,6 +47,7 @@ function Home() {
     return (
         <div className='container mx-auto p-4'>
             <h1 className='text-2xl font-bold mb-4'>Videos</h1>
+            {fetchError && <div className='text-red-500 mb-4'>{fetchError}</div>}
             {videos.length === 0 ? (
                 <div className='text-center text-lg text-gray-500'>No videos available!</div>
             ) : (

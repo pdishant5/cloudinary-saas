@@ -1,8 +1,7 @@
 "use client";
 
 import axios from 'axios';
-import { useRouter } from 'next/navigation';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 
 
 export default function VideoUpload() {
@@ -11,7 +10,6 @@ export default function VideoUpload() {
   const [description, setDescription] = useState("");
   const [isUploading, setIsUploading] = useState(false);
 
-  const router = useRouter();
   // max file size of 70 mb..
   const MAX_FILE_SIZE = 70 * 1024 * 1024;
 
